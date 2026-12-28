@@ -1,0 +1,8 @@
+# Collected data must stay private (provider terms, see docs/DATA_SOURCES.md)
+data/
+demo_data/
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

@@ -1,0 +1,151 @@
+data_dir: data
+
+tcgcsv:
+  base_url: https://tcgcsv.com
+  user_agent: PokemonRV-Collector/0.1.0   # TCGCSV requires an identifiable name
+  pause_seconds: 0.15                     # TCGCSV asks for at least 0.1
+  categories: {3: EN, 85: JP}
+  catalogue_max_age_days: 7               # product details change slowly
+  archive_first_date: 2024-02-08
+  backfill_step_days: 7                   # weekly keeps the download near 0.5 GB
+
+fx:
+  first_date: 2024-01-01
+  max_age_days: 7                         # ECB publishes on working days only
+
+pokeinvest:
+  base_url: https://www.pokeinvest.io
+  user_agent: PokemonRV-Collector/0.1.0
+  pause_seconds: 0.5
+  reserve_calls: 10                       # of the 1,000 free calls a month, kept for manual checks
+  target_cards: 937                       # one call each a month, the rest covers refused cards
+  min_price_usd: 20
+  language_share: {EN: 5, JP: 3}          # 500 English and 300 Japanese cards
+
+pricetracker:                             # PSA prices per grade, English cards only
+  base_url: https://www.pokemonpricetracker.com/api/v2
+  user_agent: PokemonRV-Collector/0.1.0
+  pause_seconds: 1.5                      # the free plan allows 60 calls a minute
+  refresh_after_days: 28                  # then a saved card is asked again, 50 cards a day
+  drop_after_days: 45                     # older answers are no price of today
+
+compsniper:                               # PSA population, one request per PSA set
+  base_url: https://api.compsniper.com
+  user_agent: PokemonRV-Collector/0.1.0
+  pause_seconds: 2.5                      # the free plan allows 30 requests a minute
+  monthly_calls: 100                      # free plan
+  reset_day: 12                           # day of the month when the free requests start again
+  reserve_calls: 0                        # answers are kept on disk, so no reserve is needed
+  min_price_usd: 20
+  # Our set number: PSA set numbers, checked by hand. PSA splits promos by year and names some old
+  # sets differently ("Game" is Base Set). An empty list means: no single PSA set fits.
+  sets:
+    604: [57801]                          # Base Set
+    1663: [57801]                         # Base Set (Shadowless)
+    605: [57809]                          # Base Set 2
+    1396: [60079, 86708]                  # Neo Genesis, 1st Edition listed apart
+    1418: [81092, 356649, 81226]          # WoTC promos 2000, 1999, 2001
+    1423: [356592]                        # Nintendo promos 2003
+    1453: [100433]                        # HGSS promos
+    1451: [134704, 127228]                # XY promos 2016, 2015
+    1861: [163809, 142125, 157151, 202192, 176382]  # SM promos 2017 to 2021
+    2545: [188712, 208600, 177191]        # SWSH promos 2021, 2022, 2020
+    22872: [230299, 292698]               # SV promos 2023, 2025
+    24451: [331462, 317438]               # Mega Evolution promos 2026, 2025
+    1393: [57279]                         # EX Ruby and Sapphire
+    1429: [57273]                         # EX Delta Species
+    1403: [98630]                         # Undaunted
+    1446: [101682]                        # POP Series 9
+    2867: [200625]                        # Celebrations
+    2931: [200655]                        # Celebrations: Classic Collection
+    24722: [350105]                       # 30th Celebration
+    24837: [350119]                       # 30th Celebration Classic Collection
+    23323: [254029]                       # Trading Card Game Classic, Venusaur deck
+    23730: [99974]                        # JP Base Expansion Pack (Expedition)
+    23729: [60076]                        # JP Darkness, and to Light (Neo 4)
+    24156: [101619]                       # JP McDonald's 2002
+    23676: [141037]                       # JP Collection Moon
+    23701: [163663]                       # JP Night Unison
+    23881: [163897, 155528]               # JP SM-P promos 2019, 2018
+    23876: [206522]                       # JP S-P promos 2022
+    23779: [230302]                       # JP SV-P promos 2023
+    23908: [128401]                       # JP XY-P promos 2015
+    24342: [114603]                       # JP BW-P promos 2013
+    1421: []                              # Diamond and Pearl Promos
+    1840: []                              # Deck Exclusives
+    1938: []                              # Alternate Art Promos
+    22880: []                             # Prize Pack Series Cards
+    24864: []                             # Southeast Asia Exclusives
+  # Our card: PSA card, checked by hand against the titles of sold copies.
+  cards:
+    tcgp-151973-normal: 2481400           # Ash's Pikachu SM108, "I Choose You!"
+    tcgp-123466-holofoil: 2315193         # Lugia 78/124, Cracked Ice
+    tcgp-131305-holofoil: 2365333         # Mewtwo 51/108, Cracked Ice
+    tcgp-131308-holofoil: 2360214         # Pikachu 35/108, Cracked Ice
+    tcgp-189760-holofoil: 2773415         # Eevee 155/214, Cracked Ice
+    tcgp-118775-holofoil: 527167          # Dark Gyarados 8/82, Prerelease
+    tcgp-663427-holofoil: 14847254        # Team Rocket's Moltres ex, Ultra-Premium Collection
+    tcgp-598444-normal: 2800368           # JP Pikachu 367/SM-P, Special Jumbo
+    tcgp-647563-normal: 2858638           # JP Gardevoir 408/SM-P, Pokemon Center
+    tcgp-723261-normal: 17790694          # Pokemon Run Pikachu 131
+
+past:                                     # old data, read once from files in data/raw/external
+  sales_file: github_aidank1234_master_slabs_panel.csv
+  population_pages:                       # Pikawiz page: PSA set number
+    "151": 249030
+    astralradiance: 213500
+    baseset: 57801
+    brilliantstars: 207756
+    celebrations: 200625
+    celebrationsclassic: 200655
+    chillingreign: 194169
+    crownzenith: 229016
+    doublecrisis: 128408
+    emergingpowers: 101680
+    evolvingskies: 198449
+    fossil: 57617
+    fusionstrike: 202811
+    jungle: 58977
+    lostorigin: 219830
+    obsidianflames: 244690
+    paldeaevolved: 240090
+    paldeanfates: 259864
+    pokemongo: 215716
+    prismatic-evolutions: 292058
+    rumble: 122161
+    scarletviolet: 230284
+    shiningfates: 189160
+    shrouded-fable: 277007
+    silvertempest: 222927
+    stellar-crown: 280242
+    surging-sparks: 285178
+    teamrocket: 61534
+    temporalforces: 263948
+    twilightmasquerade: 270739
+
+tcgdex:                                   # card details, MIT licence
+  archive_url: https://codeload.github.com/tcgdex/cards-database/tar.gz/refs/heads/master
+  user_agent: PokemonRV-Collector/0.1.0
+  pause_seconds: 1
+
+buy_list:
+  target_return: 0.05                     # net per year, a stand-in for a broad share fund
+  years: 4                                # middle of the 3 to 5 year horizon
+  sell_on: Ricardo                        # where the card is sold at the end
+  gap_counted: 0                          # part of the gap to the fair value counted as a gain,
+                                          # see docs/RESULTS.md section 4
+  min_discount: 0.20                      # at least this far below the fair value
+  max_gap: 3                              # price below a third of the fair value: likely an error
+  max_raw_excess: 1.5                     # no PSA card whose raw version is this far above fair
+  min_sales: 10                           # sales of this card and grade in 90 days
+  min_age_days: 180                       # new sets still carry release hype
+  max_per_set: 3
+  price_groups: [50, 150]                 # CHF. Three groups: below, between, above
+  per_group: 8                            # cards per price group, biggest discount first
+
+budget:                                   # shown in the dashboard once a budget is typed
+  max_per_card: 0.10                      # our suggestion, change it freely
+  max_per_set: 0.25                       # same
+
+quality:
+  max_coverage_drop: 0.10                 # fail if a language loses more than 10%

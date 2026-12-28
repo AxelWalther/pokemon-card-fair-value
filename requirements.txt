@@ -1,0 +1,8 @@
+requests>=2.32
+pyarrow>=17
+duckdb>=1.1
+numpy>=1.26
+PyYAML>=6.0
+py7zr>=0.22
+tzdata>=2024.1
+streamlit>=1.50
